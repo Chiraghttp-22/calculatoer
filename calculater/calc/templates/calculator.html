@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+        .calculator {
+            background: #444;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.4);
+        }
+        .display-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .display {
+            background: #e6f0f2;
+            height: 60px;
+            width: 180px;
+            border-radius: 10px;
+            text-align: right;
+            font-size: 30px;
+            padding: 10px;
+            overflow: hidden;
+        }
+        .btn {
+            background: white;
+            border: none;
+            height: 60px;
+            width: 60px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .equal {
+            background: orange;
+            color: white;
+        }
+        .clear {
+            background: red;
+            color: white;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 60px);
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Top Row: Display + Clear button -->
+            <div class="display-row">
+                <div class="display" id="display">{{ result|default:"0" }}</div>
+                <button type="button" class="btn clear" onclick="clearDisplay()">C</button>
+            </div>
+
+            <input type="hidden" name="expression" id="expression">
+
+            <div class="buttons">
+                <button type="button" class="btn" onclick="append('7')">7</button>
+                <button type="button" class="btn" onclick="append('8')">8</button>
+                <button type="button" class="btn" onclick="append('9')">9</button>
+                <button type="button" class="btn" onclick="append('/')">÷</button>
+
+                <button type="button" class="btn" onclick="append('4')">4</button>
+                <button type="button" class="btn" onclick="append('5')">5</button>
+                <button type="button" class="btn" onclick="append('6')">6</button>
+                <button type="button" class="btn" onclick="append('*')">×</button>
+
+                <button type="button" class="btn" onclick="append('1')">1</button>
+                <button type="button" class="btn" onclick="append('2')">2</button>
+                <button type="button" class="btn" onclick="append('3')">3</button>
+                <button type="button" class="btn" onclick="append('-')">−</button>
+
+                <button type="button" class="btn" onclick="append('0')">0</button>
+                <button type="button" class="btn" onclick="append('.')">.</button>
+                <button type="submit" class="btn equal">=</button>
+                <button type="button" class="btn" onclick="append('+')">+</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let display = document.getElementById("display");
+        let expressionInput = document.getElementById("expression");
+
+        function append(value) {
+            if (display.innerText === "0" || display.innerText === "Error") {
+                display.innerText = value;
+            } else {
+                display.innerText += value;
+            }
+            expressionInput.value = display.innerText;
+        }
+
+        function clearDisplay() {
+            display.innerText = "0";
+            expressionInput.value = "";
+        }
+    </script>
+</body>
+</html>
